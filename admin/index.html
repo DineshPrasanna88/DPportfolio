@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Dinesh Portfolio</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.admin-wrap { max-width:1100px; margin:0 auto; padding:120px 60px 80px; position:relative; z-index:1; }
+.admin-header { margin-bottom:60px; }
+.admin-label { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
+.admin-title { font-family:'Syne',sans-serif; font-size:42px; font-weight:800; letter-spacing:-1.5px; color:var(--text); }
+.admin-sub { color:var(--text2); font-size:13px; margin-top:8px; }
+
+.tabs { display:flex; gap:0; border-bottom:1px solid var(--border2); margin-bottom:40px; }
+.tab { padding:12px 24px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text3); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; background:none; border-top:none; border-left:none; border-right:none; font-family:'DM Mono',monospace; }
+.tab.active { color:var(--cyan); border-bottom-color:var(--cyan); }
+.tab:hover { color:var(--text2); }
+
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* Projects list */
+.proj-list { display:flex; flex-direction:column; gap:1px; background:var(--border2); margin-bottom:32px; }
+.proj-row { background:var(--bg2); padding:20px 24px; display:grid; grid-template-columns:60px 1fr auto; gap:20px; align-items:center; }
+.proj-row:hover { background:var(--bg3); }
+.prow-num { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--cyan); }
+.prow-info {}
+.prow-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.prow-client { font-size:10px; color:var(--text3); }
+.prow-actions { display:flex; gap:8px; }
+.btn-sm { padding:7px 14px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+.btn-edit { background:rgba(0,229,200,.08); border:1px solid var(--border); color:var(--cyan); }
+.btn-edit:hover { background:rgba(0,229,200,.15); }
+.btn-view { background:transparent; border:1px solid var(--border2); color:var(--text2); text-decoration:none; display:inline-flex; align-items:center; }
+.btn-view:hover { border-color:var(--text2); color:var(--text); }
+
+/* Upload form */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.fg-full { grid-column:1/-1; }
+.form-label { font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--text3); display:block; margin-bottom:7px; }
+.form-input, .form-textarea, .form-select {
+  background:var(--bg); border:1px solid var(--border2); color:var(--text);
+  padding:11px 14px; font-family:'DM Mono',monospace; font-size:12px;
+  outline:none; transition:border-color .2s; width:100%;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color:var(--cyan); }
+.form-input::placeholder, .form-textarea::placeholder { color:var(--text3); }
+.form-textarea { resize:vertical; min-height:88px; }
+.form-select option { background:var(--bg2); }
+
+/* Drop zone */
+.dz { border:2px dashed var(--border); padding:40px; text-align:center; cursor:pointer; transition:all .2s; position:relative; }
+.dz input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.dz:hover, .dz.drag-over { border-color:var(--cyan); background:rgba(0,229,200,.03); }
+.dz-icon { font-size:28px; opacity:.4; margin-bottom:10px; }
+.dz-text { font-size:12px; color:var(--text2); }
+.dz-hint { font-size:10px; color:var(--text3); margin-top:4px; }
+.dz-hint span { color:var(--cyan); }
+
+.preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin-top:14px; }
+.prev-item { position:relative; aspect-ratio:16/10; background:var(--bg3); overflow:hidden; border:1px solid var(--border2); }
+.prev-item img { width:100%; height:100%; object-fit:cover; display:block; }
+.prev-rm { position:absolute; top:4px; right:4px; background:rgba(0,0,0,.8); color:var(--text); border:none; width:20px; height:20px; cursor:pointer; font-size:11px; display:flex; align-items:center; justify-content:center; }
+.prev-rm:hover { color:var(--orange); }
+.prev-name { position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,.7); font-size:9px; color:var(--text2); padding:3px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* Tags */
+.tags-wrap { display:flex; flex-wrap:wrap; gap:6px; background:var(--bg); border:1px solid var(--border2); padding:8px 12px; min-height:42px; align-items:center; transition:border-color .2s; cursor:text; }
+.tags-wrap:focus-within { border-color:var(--cyan); }
+.tag-chip { background:rgba(0,229,200,.1); border:1px solid var(--border); color:var(--cyan); padding:2px 8px; font-size:10px; display:flex; align-items:center; gap:5px; }
+.tag-chip button { background:none; border:none; color:var(--cyan); cursor:pointer; font-size:12px; padding:0; line-height:1; }
+.tags-real-input { background:none; border:none; outline:none; color:var(--text); font-family:'DM Mono',monospace; font-size:12px; min-width:100px; flex:1; }
+
+/* Highlights */
+.highlights-rows { display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.hl-row { display:flex; gap:8px; align-items:center; }
+.hl-row .form-input { flex:1; }
+.hl-rm { background:none; border:1px solid var(--border2); color:var(--text3); width:32px; height:36px; cursor:pointer; font-size:14px; flex-shrink:0; transition:all .2s; }
+.hl-rm:hover { border-color:var(--orange); color:var(--orange); }
+.add-hl { display:inline-flex; align-items:center; gap:6px; background:none; border:1px dashed var(--border); color:var(--text3); padding:7px 14px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.08em; cursor:pointer; transition:all .2s; }
+.add-hl:hover { border-color:var(--cyan); color:var(--cyan); }
+
+.action-row { display:flex; justify-content:flex-end; gap:12px; margin-top:24px; }
+.btn-cancel { background:transparent; border:1px solid var(--border2); color:var(--text2); padding:11px 24px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+.btn-cancel:hover { border-color:var(--text2); }
+.btn-save { background:var(--cyan); border:none; color:var(--bg); padding:11px 28px; font-family:'DM Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+.btn-save:hover { background:var(--cyan2); transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,229,200,.25); }
+.btn-add-proj { background:var(--bg2); border:1px solid var(--border); color:var(--cyan); padding:12px 24px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+.btn-add-proj:hover { background:var(--bg3); border-color:var(--cyan); }
+
+/* Instructions */
+.instr-card { background:var(--bg2); border:1px solid var(--border2); padding:32px; margin-bottom:20px; }
+.instr-card::before { content:''; display:block; width:30px; height:2px; background:var(--cyan); margin-bottom:16px; }
+.instr-title { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--text); margin-bottom:12px; }
+.instr-body { color:var(--text2); font-size:12px; line-height:1.9; }
+.instr-body code { color:var(--cyan); background:rgba(0,229,200,.08); padding:1px 5px; font-family:'DM Mono',monospace; }
+.instr-body ol, .instr-body ul { padding-left:20px; margin:8px 0; }
+.instr-body li { margin-bottom:4px; }
+.step-num { display:inline-block; background:var(--cyan); color:var(--bg); font-family:'Syne',sans-serif; font-size:11px; font-weight:800; width:22px; height:22px; border-radius:50%; text-align:center; line-height:22px; margin-right:8px; }
+
+.warning-box { background:rgba(255,107,53,.06); border:1px solid rgba(255,107,53,.2); padding:16px 20px; font-size:11px; color:var(--text2); line-height:1.7; margin-top:20px; }
+.warning-box strong { color:var(--orange); }
+
+/* Result box */
+.result-box { background:var(--bg3); border:1px solid var(--border2); padding:20px; margin-top:20px; font-size:11px; color:var(--text2); line-height:1.8; display:none; }
+.result-box.show { display:block; }
+.result-box h4 { font-family:'Syne',sans-serif; font-size:13px; color:var(--cyan); margin-bottom:10px; }
+.result-box code { display:block; background:var(--bg); border:1px solid var(--border2); padding:12px 16px; color:var(--cyan); font-family:'DM Mono',monospace; font-size:11px; white-space:pre; overflow-x:auto; margin:8px 0; }
+
+@media(max-width:900px){
+  .admin-wrap { padding:100px 20px 60px; }
+  .form-grid { grid-template-columns:1fr; }
+  .fg-full { grid-column:1; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="nav-logo">DINESH<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">← Back to Site</a></li>
+  </ul>
+  <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,107,53,.3);padding:6px 14px;">Admin Panel</span>
+</nav>
+
+<div class="admin-wrap">
+  <div class="admin-header">
+    <div class="admin-label">Portfolio Management</div>
+    <div class="admin-title">Admin Panel</div>
+    <div class="admin-sub">Manage your projects, upload screenshots, and generate code for <code style="color:var(--cyan);font-family:'DM Mono',monospace;">projects.js</code></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('projects')">My Projects</button>
+    <button class="tab" onclick="showTab('add')">Add / Edit Project</button>
+    <button class="tab" onclick="showTab('photos')">Photo Uploader</button>
+    <button class="tab" onclick="showTab('guide')">GitHub Guide</button>
+  </div>
+
+  <!-- TAB: PROJECTS -->
+  <div class="tab-panel active" id="tab-projects">
+    <div class="proj-list" id="adminProjList"></div>
+    <button class="btn-add-proj" onclick="newProject()">+ Add New Project</button>
+  </div>
+
+  <!-- TAB: ADD/EDIT -->
+  <div class="tab-panel" id="tab-add">
+    <div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);" id="formHeading">New Project</div>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label class="form-label">Project Title *</label>
+        <input class="form-input" id="fTitle" placeholder="e.g. Utilization Dashboard">
+      </div>
+      <div>
+        <label class="form-label">Client / Company *</label>
+        <input class="form-input" id="fClient" placeholder="e.g. AECOM · 2024">
+      </div>
+      <div>
+        <label class="form-label">Period</label>
+        <input class="form-input" id="fPeriod" placeholder="e.g. 2022 — Present">
+      </div>
+      <div>
+        <label class="form-label">Category</label>
+        <select class="form-select" id="fCategory">
+          <option value="">Select...</option>
+          <option>Power BI Dashboard</option>
+          <option>Power Automate</option>
+          <option>Power Apps</option>
+          <option>SharePoint & Dev</option>
+          <option>UI/UX Design</option>
+          <option>RPA & Automation</option>
+          <option>Data Analytics</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg-full">
+        <label class="form-label">Subtitle (one-liner)</label>
+        <input class="form-input" id="fSubtitle" placeholder="Short description shown below the title">
+      </div>
+      <div class="fg-full">
+        <label class="form-label">Full Description *</label>
+        <textarea class="form-textarea" id="fDesc" style="min-height:110px;" placeholder="Describe the project scope, goals, and your role..."></textarea>
+      </div>
+      <div class="fg-full">
+        <label class="form-label">Project Highlights (key bullet points)</label>
+        <div class="highlights-rows" id="hlRows"></div>
+        <button class="add-hl" onclick="addHL()">+ Add Highlight</button>
+      </div>
+      <div class="fg-full">
+        <label class="form-label">Tags / Tech Stack (press Enter to add)</label>
+        <div class="tags-wrap" id="tagsWrap" onclick="document.getElementById('tagInput').focus()">
+          <input type="text" class="tags-real-input" id="tagInput" placeholder="Power BI, Figma…">
+        </div>
+      </div>
+      <div class="fg-full">
+        <label class="form-label">Image Paths (after uploading via Photo Uploader tab)</label>
+        <textarea class="form-textarea" id="fImages" placeholder="assets/images/my-project/screen1.jpg&#10;assets/images/my-project/screen2.jpg" style="min-height:70px;"></textarea>
+        <div style="font-size:10px;color:var(--text3);margin-top:5px;">One path per line. Use the Photo Uploader tab to see exact filenames.</div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn-cancel" onclick="clearForm()">Clear</button>
+      <button class="btn-save" onclick="generateCode()">Generate projects.js Entry →</button>
+    </div>
+    <div class="result-box" id="resultBox">
+      <h4>✓ Generated Code — Copy this into your projects.js</h4>
+      <code id="resultCode"></code>
+      <div style="display:flex;gap:10px;margin-top:12px;">
+        <button class="btn-save" onclick="copyCode()" style="padding:8px 20px;">Copy Code</button>
+        <a href="#guide" onclick="showTab('guide')" style="display:inline-flex;align-items:center;gap:6px;color:var(--text3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-top:4px;">How to add to site →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PHOTOS -->
+  <div class="tab-panel" id="tab-photos">
+    <div class="instr-card" style="margin-bottom:24px;">
+      <div class="instr-title">How to add screenshots to your projects</div>
+      <div class="instr-body">
+        <p>Use the uploader below to <strong>preview images and get their recommended file paths</strong>. You'll then manually add these files to your GitHub repo.</p>
+        <ol style="margin-top:10px;">
+          <li><span class="step-num">1</span>Drop images below to preview & get filenames</li>
+          <li><span class="step-num">2</span>Create a folder in your repo: <code>assets/images/your-project-slug/</code></li>
+          <li><span class="step-num">3</span>Upload the image files to that folder on GitHub</li>
+          <li><span class="step-num">4</span>Copy the generated paths into <code>projects.js</code> under the correct project's <code>images: [...]</code></li>
+        </ol>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Project Slug (folder name)</label>
+      <input class="form-input" id="photoSlug" placeholder="e.g. power-platform-aecom" style="max-width:400px;margin-bottom:16px;">
+    </div>
+
+    <div class="dz" id="photoDZ">
+      <input type="file" id="photoFileInput" multiple accept="image/*" onchange="handlePhotoFiles(this.files)">
+      <div class="dz-icon">🖼️</div>
+      <div class="dz-text">Drop screenshots here or <span style="color:var(--cyan)">click to browse</span></div>
+      <div class="dz-hint">Multiple files · PNG, JPG, GIF, WebP</div>
+    </div>
+
+    <div class="preview-grid" id="photoPreviewGrid"></div>
+
+    <div id="photoPaths" class="result-box" style="margin-top:20px;">
+      <h4>Image paths to paste into projects.js</h4>
+      <code id="photoPathsCode"></code>
+      <button class="btn-save" onclick="copyPaths()" style="padding:8px 20px;margin-top:10px;">Copy Paths</button>
+    </div>
+  </div>
+
+  <!-- TAB: GITHUB GUIDE -->
+  <div class="tab-panel" id="tab-guide">
+    <div class="instr-card">
+      <div class="instr-title">Step 1 — Create a GitHub Account & Repository</div>
+      <div class="instr-body">
+        <ol>
+          <li>Go to <strong>github.com</strong> and sign up (or log in)</li>
+          <li>Click <strong>"New repository"</strong></li>
+          <li>Name it: <code>dinesh-portfolio</code> (or your preferred name)</li>
+          <li>Set it to <strong>Public</strong></li>
+          <li>Click <strong>"Create repository"</strong></li>
+        </ol>
+      </div>
+    </div>
+    <div class="instr-card">
+      <div class="instr-title">Step 2 — Upload Your Portfolio Files</div>
+      <div class="instr-body">
+        <p>You have two options:</p>
+        <p style="margin-top:10px;"><strong>Option A — Drag & Drop (easiest):</strong></p>
+        <ol>
+          <li>In your new repo, click <strong>"uploading an existing file"</strong></li>
+          <li>Drag all the files from the ZIP you downloaded onto the GitHub page</li>
+          <li>Keep the folder structure exactly as-is</li>
+          <li>Commit with message: <code>Initial portfolio upload</code></li>
+        </ol>
+        <p style="margin-top:12px;"><strong>Option B — GitHub Desktop (recommended for ongoing edits):</strong></p>
+        <ol>
+          <li>Download <strong>GitHub Desktop</strong> from desktop.github.com</li>
+          <li>Clone your repository to your computer</li>
+          <li>Copy all portfolio files into the cloned folder</li>
+          <li>Commit & Push from GitHub Desktop</li>
+        </ol>
+      </div>
+    </div>
+    <div class="instr-card">
+      <div class="instr-title">Step 3 — Enable GitHub Pages (Free Hosting)</div>
+      <div class="instr-body">
+        <ol>
+          <li>In your repository, click <strong>Settings</strong> (top menu)</li>
+          <li>Scroll down to <strong>Pages</strong> in the left sidebar</li>
+          <li>Under "Source", select <strong>Deploy from a branch</strong></li>
+          <li>Choose branch: <strong>main</strong>, folder: <strong>/ (root)</strong></li>
+          <li>Click <strong>Save</strong></li>
+          <li>Wait ~2 minutes, then your site is live at:<br>
+            <code>https://YOUR-USERNAME.github.io/dinesh-portfolio/</code>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="instr-card">
+      <div class="instr-title">Step 4 — Adding New Projects (Ongoing)</div>
+      <div class="instr-body">
+        <ol>
+          <li>Use the <strong>Add / Edit Project</strong> tab to generate your new project entry</li>
+          <li>Open <code>projects.js</code> in GitHub (click the file → pencil icon to edit)</li>
+          <li>Paste your new project object into the <code>projects: [...]</code> array</li>
+          <li>Create a new page by copying <code>projects/project-template.html</code> and naming it <code>projects/your-slug.html</code></li>
+          <li>Commit — site updates automatically</li>
+        </ol>
+      </div>
+    </div>
+    <div class="instr-card">
+      <div class="instr-title">Step 5 — Adding Your Profile Photo</div>
+      <div class="instr-body">
+        <ol>
+          <li>Save your photo as <code>profile.jpg</code></li>
+          <li>Upload it to <code>assets/images/profile.jpg</code> in your GitHub repo</li>
+          <li>It will automatically appear in the Contact Me modal on your homepage</li>
+        </ol>
+      </div>
+    </div>
+    <div class="instr-card">
+      <div class="instr-title">File Structure Reference</div>
+      <div class="instr-body">
+        <code style="display:block;background:var(--bg);border:1px solid var(--border2);padding:16px;color:var(--cyan);font-family:'DM Mono',monospace;font-size:11px;white-space:pre;overflow-x:auto;">dinesh-portfolio/
+├── index.html              ← Homepage
+├── style.css               ← Shared styles
+├── projects.js             ← ⭐ Edit this for all content
+├── admin/
+│   └── index.html          ← This admin panel
+├── projects/
+│   ├── project-template.html
+│   ├── power-platform-aecom.html
+│   ├── sharepoint-gbs-tower.html
+│   └── command-center-capgemini.html
+└── assets/
+    └── images/
+        ├── profile.jpg     ← Your photo
+        ├── power-platform-aecom/
+        │   ├── screen1.jpg
+        │   └── screen2.jpg
+        └── sharepoint-gbs-tower/
+            └── screen1.jpg</code>
+      </div>
+    </div>
+    <div class="warning-box">
+      <strong>Note:</strong> The Admin Panel is for generating code and previewing images. Since this is a static GitHub Pages site, changes made here are not automatically saved to your files — you need to copy the generated code into <code>projects.js</code> on GitHub. This keeps your site 100% free with no backend needed.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../projects.js"></script>
+<script>
+const D = PORTFOLIO_DATA;
+
+// ── TABS ──
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.tab')[['projects','add','photos','guide'].indexOf(id)].classList.add('active');
+}
+
+// ── PROJECTS LIST ──
+document.getElementById('adminProjList').innerHTML = D.projects.map((p,i) => `
+  <div class="proj-row">
+    <div class="prow-num">${p.num}</div>
+    <div class="prow-info">
+      <div class="prow-title">${p.title}</div>
+      <div class="prow-client">${p.client} · ${p.tags.slice(0,3).join(', ')}</div>
+    </div>
+    <div class="prow-actions">
+      <button class="btn-sm btn-edit" onclick="editProject(${i})">Edit</button>
+      <a class="btn-sm btn-view" href="../projects/${p.slug}.html" target="_blank">View ↗</a>
+    </div>
+  </div>`).join('');
+
+// ── NEW / EDIT PROJECT ──
+let editingSlug = null;
+let currentTags = [];
+let currentHLs = [];
+
+function newProject() { editingSlug = null; clearForm(); showTab('add'); }
+
+function editProject(i) {
+  const p = D.projects[i];
+  editingSlug = p.slug;
+  document.getElementById('formHeading').textContent = `Editing: ${p.title}`;
+  document.getElementById('fTitle').value = p.title;
+  document.getElementById('fClient').value = p.client;
+  document.getElementById('fPeriod').value = p.period;
+  document.getElementById('fCategory').value = p.category;
+  document.getElementById('fSubtitle').value = p.subtitle || '';
+  document.getElementById('fDesc').value = p.description;
+  document.getElementById('fImages').value = (p.images || []).join('\n');
+  currentTags = [...p.tags];
+  renderTags();
+  currentHLs = [...(p.highlights || [])];
+  renderHLs();
+  showTab('add');
+}
+
+function clearForm() {
+  document.getElementById('formHeading').textContent = 'New Project';
+  ['fTitle','fClient','fPeriod','fSubtitle','fDesc','fImages'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fCategory').value = '';
+  currentTags = []; renderTags();
+  currentHLs = []; renderHLs();
+  document.getElementById('resultBox').classList.remove('show');
+  editingSlug = null;
+}
+
+// Tags
+document.getElementById('tagInput').addEventListener('keydown', function(e) {
+  if ((e.key === 'Enter' || e.key === ',') && this.value.trim()) {
+    e.preventDefault();
+    const v = this.value.trim().replace(/,$/, '');
+    if (!currentTags.includes(v)) { currentTags.push(v); renderTags(); }
+    this.value = '';
+  } else if (e.key === 'Backspace' && !this.value && currentTags.length) {
+    currentTags.pop(); renderTags();
+  }
+});
+function renderTags() {
+  const wrap = document.getElementById('tagsWrap');
+  wrap.querySelectorAll('.tag-chip').forEach(c => c.remove());
+  const inp = document.getElementById('tagInput');
+  currentTags.forEach((t, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'tag-chip';
+    chip.innerHTML = `${t}<button onclick="currentTags.splice(${i},1);renderTags()">×</button>`;
+    wrap.insertBefore(chip, inp);
+  });
+}
+
+// Highlights
+function addHL(val='') {
+  currentHLs.push(val);
+  renderHLs();
+}
+function removeHL(i) { currentHLs.splice(i,1); renderHLs(); }
+function renderHLs() {
+  const rows = document.getElementById('hlRows');
+  rows.innerHTML = currentHLs.map((h,i) => `
+    <div class="hl-row">
+      <input class="form-input" value="${h.replace(/"/g,'&quot;')}" oninput="currentHLs[${i}]=this.value" placeholder="Key highlight or deliverable">
+      <button class="hl-rm" onclick="removeHL(${i})">×</button>
+    </div>`).join('');
+}
+renderHLs();
+
+// Generate code
+function generateCode() {
+  const title = document.getElementById('fTitle').value.trim();
+  const client = document.getElementById('fClient').value.trim();
+  const desc = document.getElementById('fDesc').value.trim();
+  if (!title || !client || !desc) { showToast('Please fill in Title, Client and Description'); return; }
+
+  const slug = editingSlug || title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const num = editingSlug ? (D.projects.find(p=>p.slug===editingSlug)||{}).num || '0X'
+    : String(D.projects.length + 1).padStart(2,'0');
+  const imgs = document.getElementById('fImages').value.trim().split('\n').filter(Boolean);
+
+  const entry = {
+    slug, num,
+    client,
+    period: document.getElementById('fPeriod').value.trim() || '—',
+    category: document.getElementById('fCategory').value || 'Other',
+    title,
+    subtitle: document.getElementById('fSubtitle').value.trim() || '',
+    description: desc,
+    highlights: currentHLs.filter(Boolean),
+    tags: currentTags,
+    images: imgs,
+    icon: '💡',
+    color: '#00e5c8'
+  };
+
+  const code = JSON.stringify(entry, null, 4)
+    .replace(/^{/, '{')
+    .replace(/}$/, '}');
+
+  document.getElementById('resultCode').textContent =
+    `// Paste this into the projects array in projects.js\n` + code + ',';
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultBox').scrollIntoView({ behavior:'smooth' });
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(document.getElementById('resultCode').textContent);
+  showToast('✓ Code copied to clipboard!');
+}
+
+// ── PHOTO UPLOADER ──
+const uploadedPhotos = [];
+
+function handlePhotoFiles(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploadedPhotos.push({ name: file.name, src: e.target.result });
+      renderPhotoPreviews();
+      updatePhotoPaths();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoPreviews() {
+  document.getElementById('photoPreviewGrid').innerHTML = uploadedPhotos.map((f,i) => `
+    <div class="prev-item">
+      <img src="${f.src}" alt="${f.name}">
+      <button class="prev-rm" onclick="uploadedPhotos.splice(${i},1);renderPhotoPreviews();updatePhotoPaths()">×</button>
+      <div class="prev-name">${f.name}</div>
+    </div>`).join('');
+}
+
+function updatePhotoPaths() {
+  const slug = document.getElementById('photoSlug').value.trim() || 'your-project-slug';
+  const paths = uploadedPhotos.map(f => `assets/images/${slug}/${f.name}`);
+  if (paths.length) {
+    document.getElementById('photoPathsCode').textContent = paths.join('\n');
+    document.getElementById('photoPaths').classList.add('show');
+  } else {
+    document.getElementById('photoPaths').classList.remove('show');
+  }
+}
+document.getElementById('photoSlug').addEventListener('input', updatePhotoPaths);
+
+function copyPaths() {
+  navigator.clipboard.writeText(document.getElementById('photoPathsCode').textContent);
+  showToast('✓ Paths copied to clipboard!');
+}
+
+// Drag & drop for photos
+const pdz = document.getElementById('photoDZ');
+pdz.addEventListener('dragover', e => { e.preventDefault(); pdz.classList.add('drag-over'); });
+pdz.addEventListener('dragleave', () => pdz.classList.remove('drag-over'));
+pdz.addEventListener('drop', e => { e.preventDefault(); pdz.classList.remove('drag-over'); handlePhotoFiles(e.dataTransfer.files); });
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinesh Prasanna — Power Platform Data Analyst & UI Designer</title>
+<meta name="description" content="Portfolio of Dinesh Prasanna — Power Platform Data Analyst, BI Developer & UI Designer with 14+ years experience.">
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 64px 80px 64px;
+  background: var(--white);
+  position: relative;
+  z-index: 1;
+}
+.hero-right {
+  background: var(--off);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 60px;
+}
+.hero-right-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(29,78,216,0.06) 0%, transparent 60%),
+    linear-gradient(135deg, var(--off) 0%, var(--off2) 100%);
+}
+.hero-right-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+  animation: blink 2.5s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity:1; }
+  50% { opacity:0.3; }
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 6vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+.hero-title-line {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bio {
+  font-size: 16px;
+  color: var(--mid);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 44px;
+  font-weight: 300;
+}
+.hero-bio strong { color: var(--accent); font-weight: 500; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Stat cards on right */
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 24px 22px;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow2); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: 6px;
+}
+
+.cert-card {
+  background: var(--accent);
+  color: var(--white);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
+}
+.cert-icon { font-size: 24px; }
+.cert-name { font-size: 13px; font-weight: 600; color: var(--white); }
+.cert-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  background: var(--off);
+  padding: 28px 64px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.about-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.strip-dot {
+  width: 8px; height: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.strip-text { font-size: 13px; font-weight: 500; color: var(--mid); letter-spacing: 0.02em; }
+
+/* ── SKILLS ── */
+.skills-section { padding: 110px 0; }
+.skills-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+.skills-intro-text { font-size: 16px; color: var(--mid); line-height: 1.8; font-weight: 300; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.skill-card {
+  background: var(--white);
+  padding: 36px 32px;
+  transition: background 0.25s;
+}
+.skill-card:hover { background: var(--off); }
+.skill-cat {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skill-cat::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--stone);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag {
+  background: var(--off2);
+  border: 1px solid var(--stone);
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--mid);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.skill-tag:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ── EXPERIENCE ── */
+.exp-section { padding: 110px 0; background: var(--off); }
+.exp-inner { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+.exp-list { margin-top: 64px; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 60px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.exp-item:first-child { padding-top: 0; }
+.exp-meta { padding-top: 4px; }
+.exp-period {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.exp-company {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.exp-loc { font-size: 12px; color: var(--light); }
+
+.exp-content {}
+.exp-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+.exp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.exp-bullets { list-style: none; }
+.exp-bullets li {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.7;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border2);
+  font-weight: 300;
+}
+.exp-bullets li::before {
+  content: '—';
+  color: var(--blue);
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+/* ── PROJECTS ── */
+.projects-section { padding: 110px 0; }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 64px;
+}
+.project-card {
+  background: var(--white);
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: background 0.25s;
+  position: relative;
+}
+.project-card:hover { background: var(--off); }
+.project-card:hover .proj-img img { transform: scale(1.04); }
+.project-card:hover .proj-arrow { opacity: 1; transform: translate(2px,-2px); }
+
+.proj-img {
+  width: 100%; height: 220px;
+  overflow: hidden;
+  background: var(--off2);
+  position: relative;
+}
+.proj-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; display:block; }
+.proj-placeholder {
+  width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background: linear-gradient(135deg, var(--off2), var(--stone));
+}
+.proj-placeholder .ph-icon { font-size:36px; opacity:0.3; }
+.proj-placeholder .ph-label { font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--light); }
+
+.proj-num {
+  position:absolute; top:16px; left:16px;
+  font-family:'Outfit',sans-serif; font-size:11px; font-weight:700;
+  color:var(--white); background:var(--accent); padding:4px 10px; letter-spacing:0.06em;
+  border-radius:2px;
+}
+.proj-arrow {
+  position:absolute; top:16px; right:16px;
+  width:32px; height:32px; background:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:var(--accent);
+  opacity:0; transition:all 0.25s;
+  border-radius:2px;
+}
+.proj-info { padding:28px 28px 32px; }
+.proj-client {
+  font-size:10px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--blue); margin-bottom:8px;
+}
+.proj-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:500; color:var(--accent);
+  margin-bottom:10px; letter-spacing:-0.01em; line-height:1.2;
+}
+.proj-desc { font-size:13px; color:var(--mid); line-height:1.7; margin-bottom:16px; font-weight:300; }
+.proj-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.proj-tag {
+  background:var(--off2); border:1px solid var(--stone);
+  padding:3px 9px; font-size:10px; font-weight:400; color:var(--light); border-radius:2px;
+}
+
+/* ── ACHIEVEMENTS ── */
+.ach-section { padding:110px 0; background:var(--accent); }
+.ach-inner { max-width:1280px; margin:0 auto; padding:0 64px; }
+.ach-section .section-label { color:rgba(255,255,255,0.5); }
+.ach-section .section-label::before { background:rgba(255,255,255,0.3); }
+.ach-section .section-title { color:var(--white); }
+.ach-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.08);
+  margin-top:64px;
+}
+.ach-card {
+  padding:40px 36px;
+  background:var(--accent);
+  transition:background 0.25s;
+}
+.ach-card:hover { background:var(--accent2); }
+.ach-label {
+  font-size:10px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
+  color:rgba(255,255,255,0.4); margin-bottom:14px;
+}
+.ach-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; font-weight:500; color:var(--white); line-height:1.4;
+}
+
+/* ── CONTACT MODAL ── */
+.contact-modal-bg {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.5); z-index:500;
+  align-items:center; justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.contact-modal-bg.open { display:flex; }
+.contact-modal {
+  background:var(--white);
+  max-width:640px; width:90%;
+  position:relative; overflow:hidden;
+  border-radius:6px;
+  box-shadow:0 24px 80px rgba(0,0,0,0.2);
+}
+.cm-top-bar {
+  height:3px;
+  background:linear-gradient(90deg, var(--blue), var(--accent));
+}
+.cm-close {
+  position:absolute; top:16px; right:16px;
+  background:none; border:1px solid var(--border);
+  color:var(--mid); width:34px; height:34px;
+  cursor:pointer; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; border-radius:2px;
+}
+.cm-close:hover { background:var(--accent); color:var(--white); border-color:var(--accent); }
+.cm-inner { display:grid; grid-template-columns:200px 1fr; }
+.cm-photo-col {
+  background:var(--off);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 24px; gap:16px;
+  border-right:1px solid var(--border);
+}
+.cm-photo {
+  width:130px; height:130px;
+  border-radius:4px; object-fit:cover;
+  border:3px solid var(--white);
+  box-shadow:var(--shadow2); display:block;
+}
+.cm-photo-placeholder {
+  width:130px; height:130px;
+  background:var(--stone); border-radius:4px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px;
+}
+.cm-photo-placeholder .ph-icon { font-size:36px; opacity:0.3; }
+.cm-photo-placeholder .ph-text { font-size:9px; color:var(--light); text-align:center; }
+.cm-details { padding:36px; }
+.cm-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px; font-weight:600; color:var(--accent); margin-bottom:4px;
+}
+.cm-role { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:24px; }
+.cm-rows { display:flex; flex-direction:column; gap:0; }
+.cm-row {
+  display:flex; align-items:center; gap:14px;
+  padding:11px 0; border-bottom:1px solid var(--border2);
+  text-decoration:none; transition:color 0.2s; color:var(--mid); font-size:13px;
+}
+.cm-row:hover { color:var(--accent); }
+.cm-row .ri { color:var(--blue); width:18px; text-align:center; font-size:14px; flex-shrink:0; }
+.cm-cert {
+  margin-top:18px; display:flex; align-items:center; gap:10px;
+  background:var(--off); border:1px solid var(--border);
+  padding:10px 14px; border-radius:4px;
+}
+.cm-cert-star { color:var(--blue); font-size:14px; }
+.cm-cert-text { font-size:11px; font-weight:500; color:var(--mid); }
+
+@media(max-width:900px){
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:100px 20px 50px; }
+  .hero-right { padding:40px 20px; min-height:400px; }
+  .stat-cards { grid-template-columns:1fr 1fr; }
+  .about-strip { padding:20px; gap:24px; }
+  .skills-intro { grid-template-columns:1fr; gap:24px; }
+  .skills-grid { grid-template-columns:1fr; }
+  .exp-inner { padding:0 20px; }
+  .exp-item { grid-template-columns:1fr; gap:20px; }
+  .projects-grid { grid-template-columns:1fr; }
+  .ach-inner { padding:0 20px; }
+  .ach-grid { grid-template-columns:1fr 1fr; }
+  .cm-inner { grid-template-columns:1fr; }
+  .cm-photo-col { border-right:none; border-bottom:1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">Dinesh<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openContact()">Contact Me</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="about">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal delay-1">Available for new opportunities</div>
+    <h1 class="hero-name reveal delay-2">
+      Dinesh<br><em>Prasanna</em>
+    </h1>
+    <div class="hero-title-line reveal delay-3">Power Platform Data Analyst & UI Designer</div>
+    <p class="hero-bio reveal delay-4">
+      14+ years engineering <strong>intelligent data ecosystems</strong> — combining the precision of a BI developer, the strategy of an automation architect, and the eye of a <strong>UI/UX designer</strong>.
+    </p>
+    <div class="hero-actions reveal delay-5">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <button class="btn-outline" onclick="openContact()">Contact Me</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-right-grid"></div>
+    <div class="stat-cards reveal delay-2">
+      <div class="stat-card">
+        <div class="stat-num">14<span style="font-size:22px;color:var(--blue)">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40<span style="font-size:22px;color:var(--blue)">%+</span></div>
+        <div class="stat-label">Effort Reduced</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Countries Deployed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10<span style="font-size:22px;color:var(--blue)">+</span></div>
+        <div class="stat-label">PP Solutions Built</div>
+      </div>
+    </div>
+    <div class="cert-card reveal delay-3">
+      <div class="cert-icon">★</div>
+      <div>
+        <div class="cert-name">PL-900 Certified</div>
+        <div class="cert-sub">Microsoft Power Platform Fundamentals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT STRIP ── -->
+<div class="about-strip">
+  <div class="about-strip-item"><div class="strip-dot"></div><div class="strip-text">Power BI · Power Automate · Power Apps</div></div>
+  <div class="about-strip-item"><div class="strip-dot"></div><div class="strip-text">SharePoint Architecture · SPFx</div></div>
+  <div class="about-strip-item"><div class="strip-dot"></div><div class="strip-text">UI/UX Design · Figma · Miro</div></div>
+  <div class="about-strip-item"><div class="strip-dot"></div><div class="strip-text">RPA · UI Path · VBA Automation</div></div>
+  <div class="about-strip-item"><div class="strip-dot"></div><div class="strip-text">Dataverse · KPI Dashboards</div></div>
+</div>
+
+<!-- ── SKILLS ── -->
+<section class="skills-section" id="skills">
+  <div class="page-wrap">
+    <div class="skills-intro">
+      <div>
+        <div class="section-label reveal">Competencies</div>
+        <h2 class="section-title reveal delay-1">Core Skills &<br>Expertise</h2>
+      </div>
+      <p class="skills-intro-text reveal delay-2">
+        Spanning Power Platform delivery, RPA automation, UI/UX design, SharePoint architecture, and analytics — every solution engineered for clarity and measurable impact.
+      </p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── EXPERIENCE ── -->
+<section class="exp-section" id="experience">
+  <div class="exp-inner">
+    <div class="section-label reveal">Career Journey</div>
+    <h2 class="section-title reveal delay-1">14+ Years of<br>Delivering Impact</h2>
+    <div class="exp-list" id="expList"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PROJECTS ── -->
+<section class="projects-section" id="projects">
+  <div class="page-wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="section-label reveal">Selected Work</div>
+        <h2 class="section-title reveal delay-1">Project<br>Highlights</h2>
+      </div>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section class="ach-section">
+  <div class="ach-inner">
+    <div class="section-label reveal">Recognition</div>
+    <h2 class="section-title reveal delay-1">Key Achievements</h2>
+    <div class="ach-grid" id="achGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Dinesh<span>.</span>Prasanna</div>
+  <div class="footer-copy">© 2025 · Power Platform · BI · UI/UX · Bangalore, India</div>
+  <div class="footer-links">
+    <a href="mailto:dinesh.prasannauk@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/dineshprasanna-rv" target="_blank">LinkedIn</a>
+    <a href="https://twitter.com/Dineshp27248699" target="_blank">Twitter</a>
+  </div>
+</footer>
+
+<!-- ── CONTACT MODAL ── -->
+<div class="contact-modal-bg" id="contactModal" onclick="if(event.target===this)closeContact()">
+  <div class="contact-modal">
+    <div class="cm-top-bar"></div>
+    <button class="cm-close" onclick="closeContact()">✕</button>
+    <div class="cm-inner">
+      <div class="cm-photo-col" id="cmPhotoCol"></div>
+      <div class="cm-details" id="cmDetails"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="projects.js"></script>
+<script>
+const D = PORTFOLIO_DATA;
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── SKILLS ──
+const skills = [
+  { cat:'Power Platform', tags:['Power BI','Power Automate','Power Apps Canvas','Model-Driven','Dataverse','Platform Admin'] },
+  { cat:'Automation & RPA', tags:['UI Path','Power Automate','VBA Scripts','Workflow Auto','Process Mining','RPA Design'] },
+  { cat:'Design & UX', tags:['Figma','Miro','Wireframing','Dashboard UX','Infographic Design','Prototyping'] },
+  { cat:'SharePoint & Dev', tags:['SharePoint Online','SPFx Dev','Site Architecture','Content Types','Permission Mgmt','LUMA'] },
+  { cat:'Analytics & BI', tags:['Power BI Dashboards','Excel Advanced','KPI Reporting','Trend Analysis','Real-time Reports'] },
+  { cat:'General IT', tags:['System Security','Technical Support','Software Config','Performance Monitoring','Team Leadership'] }
+];
+document.getElementById('skillsGrid').innerHTML = skills.map((s,i) => `
+  <div class="skill-card reveal" style="transition-delay:${i*0.08}s">
+    <div class="skill-cat">${s.cat}</div>
+    <div class="skill-tags">${s.tags.map(t=>`<span class="skill-tag">${t}</span>`).join('')}</div>
+  </div>`).join('');
+
+// ── EXPERIENCE ──
+const exps = [
+  { period:'2022 — Present', company:'AECOM', location:'Bangalore, India', role:'Data Analyst',
+    tools:['Power BI','Power Automate','Power Apps','SharePoint','UI Path','Figma','Miro','VBA'],
+    bullets:['Deployed Power BI dashboards for GBS Tower Sites across 4 countries — KPIs, SLA tracking & exec summaries.','Built end-to-end workflow automation via UI Path, Power Automate & VBA, reducing manual effort by 40%+.','Designed Canvas Power Apps integrating SharePoint, Dataverse & automated approval flows.','Wireframed in Miro, designed in Figma — delivered visual frameworks, dashboards & infographics.','Led SharePoint site creation across multiple regions; Tower Sites for 4 international offices.'] },
+  { period:'2015 — 2022', company:'Capgemini', location:'Trichy, India', role:'Command Center – Process Lead',
+    tools:['Power Automate','Power Apps','RPA','Power BI','Excel','SharePoint'],
+    bullets:['Served as IC and team lead — managed queries, escalations, and all reporting requests.','Designed & maintained operational dashboards (daily/weekly/monthly) for multiple client accounts.','Delivered RPA automation projects via Ui Path, significantly reducing manual workloads.','Built Power BI for data capture and business reporting integration.'] },
+  { period:'2011 — 2015', company:'Iopex Technology', location:'Chennai, India', role:'Analyst & System Security Specialist',
+    tools:['Excel','Reports','Dashboards','System Security','Technical Support'],
+    bullets:['Created business reports, presentations & dashboards per stakeholder requirements.','Monitored system performance and addressed technical/security issues proactively.','Provided technical support for software reconfigurations and function customization.'] }
+];
+document.getElementById('expList').innerHTML = exps.map((e,i) => `
+  <div class="exp-item">
+    <div class="exp-meta reveal-left" style="transition-delay:${i*0.1}s">
+      <div class="exp-period">${e.period}</div>
+      <div class="exp-company">${e.company}</div>
+      <div class="exp-loc">${e.location}</div>
+    </div>
+    <div class="exp-content reveal" style="transition-delay:${i*0.1+0.1}s">
+      <div class="exp-role">${e.role}</div>
+      <div class="exp-tools">${e.tools.map(t=>`<span class="tag-blue">${t}</span>`).join('')}</div>
+      <ul class="exp-bullets">${e.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+    </div>
+  </div>`).join('');
+
+// ── PROJECTS ──
+document.getElementById('projectsGrid').innerHTML = D.projects.map((p,i) => {
+  const thumb = p.images && p.images.length
+    ? `<img src="${p.images[0]}" alt="${p.title}">`
+    : `<div class="proj-placeholder"><div class="ph-icon">${p.icon}</div><div class="ph-label">${p.category}</div></div>`;
+  return `
+    <a class="project-card reveal" href="projects/${p.slug}.html" style="transition-delay:${i*0.12}s">
+      <div class="proj-img">
+        ${thumb}
+        <div class="proj-num">${p.num}</div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-client">${p.client}</div>
+        <div class="proj-title">${p.title}</div>
+        <div class="proj-desc">${p.description.slice(0,110)}…</div>
+        <div class="proj-tags">${p.tags.slice(0,4).map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>
+      </div>
+    </a>`;
+}).join('');
+
+// Re-observe dynamically added elements
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── ACHIEVEMENTS ──
+const achs = [
+  { label:'Efficiency Impact', text:'40%+ Efficiency Gain across automated processing, reporting & workflows' },
+  { label:'Global Rollout', text:'4-Country SharePoint Rollout — GBS Major Tower Sites for AECOM' },
+  { label:'C-Level Visibility', text:'Dynamic Power BI dashboards for C-level leadership reporting' },
+  { label:'Full UX Pipeline', text:'Miro wireframe → Figma design → live production delivery' },
+  { label:'RPA Champion', text:'Multiple RPA transformation projects at AECOM & Capgemini' },
+  { label:'Certified', text:'★ PL-900 Microsoft Power Platform Fundamentals Certification' }
+];
+document.getElementById('achGrid').innerHTML = achs.map((a,i) => `
+  <div class="ach-card reveal" style="transition-delay:${i*0.09}s">
+    <div class="ach-label">${a.label}</div>
+    <div class="ach-text">${a.text}</div>
+  </div>`).join('');
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── CONTACT MODAL ──
+function openContact() {
+  const o = D.owner;
+  document.getElementById('cmPhotoCol').innerHTML = `
+    <img src="${o.photo}" class="cm-photo" alt="${o.name}"
+      onerror="this.outerHTML='<div class=\\'cm-photo-placeholder\\'><div class=\\'ph-icon\\'>👤</div><div class=\\'ph-text\\'>Add profile.jpg<br>to assets/images/</div></div>'">
+    <div style="text-align:center">
+      <div style="font-size:12px;font-weight:600;color:var(--accent)">${o.name.split(' ')[0]}</div>
+      <div style="font-size:10px;color:var(--light);margin-top:2px">${o.location}</div>
+    </div>`;
+  document.getElementById('cmDetails').innerHTML = `
+    <div class="cm-name">${o.name}</div>
+    <div class="cm-role">Power Platform Data Analyst & UI Designer</div>
+    <div class="cm-rows">
+      <a href="mailto:${o.email}" class="cm-row"><span class="ri">✉</span>${o.email}</a>
+      <a href="tel:${o.phone}" class="cm-row"><span class="ri">☏</span>${o.phone}</a>
+      <a href="${o.linkedin}" target="_blank" class="cm-row"><span class="ri">in</span>${o.linkedin.replace('https://','')}</a>
+      <a href="${o.twitter}" target="_blank" class="cm-row"><span class="ri">𝕏</span>${o.twitter.replace('https://twitter.com/','@')}</a>
+      <div class="cm-row"><span class="ri">📍</span>${o.location}</div>
+    </div>
+    <div class="cm-cert"><span class="cm-cert-star">★</span><span class="cm-cert-text">${o.cert}</span></div>`;
+  document.getElementById('contactModal').classList.add('open');
+}
+function closeContact() { document.getElementById('contactModal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeContact(); });
+</script>
+</body>
+</html>
